@@ -1,0 +1,279 @@
+:root {
+    font-family: Inter, system-ui, sans-serif;
+    color: #f3f5f8;
+    background: #0b111b;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+}
+
+.header {
+    height: 72px;
+    border-bottom: 1px solid #263745;
+    background: #101a23;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 max(20px, calc((100% - 1100px) / 2));
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand > span:last-child {
+    color: #bbf04a;
+}
+
+.logo {
+    background: #bbf04a;
+    color: #142017;
+    border-radius: 10px;
+    padding: 7px 12px;
+    margin-right: 4px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffbe55;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.connection.online {
+    color: #bbf04a;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.container {
+    max-width: 1100px;
+    padding: 30px 20px;
+    margin: auto;
+}
+
+.page-heading,
+.match-header,
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.eyebrow {
+    color: #bbf04a;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 6px 0 24px;
+}
+
+.demo-tag {
+    font-size: 11px;
+    background: #243344;
+    padding: 9px 13px;
+    border-radius: 20px;
+}
+
+.scoreboard {
+    padding: 30px;
+    border: 1px solid #355048;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg, #182c32, #101a23
+    );
+}
+
+.match-header {
+    color: #a5b8c8;
+    font-size: 12px;
+}
+
+.live-label {
+    color: #bbf04a;
+    font-weight: 700;
+}
+
+.teams {
+    margin: 25px 0;
+    color: #a5b8c8;
+}
+
+.scoreboard h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.score {
+    color: #bbf04a;
+    font-size: clamp(54px, 9vw, 88px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.score span {
+    color: #e5eef5;
+}
+
+.score-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    border-bottom: 1px solid #344650;
+    padding: 20px 0;
+}
+
+.score-stats div {
+    display: grid;
+    gap: 6px;
+}
+
+small {
+    color: #a5b8c8;
+    font-size: 12px;
+}
+
+.score-stats strong {
+    font-size: 22px;
+}
+
+.recent {
+    padding-top: 20px;
+}
+
+.ball-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.ball {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #344650;
+    display: inline-grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.ball.boundary {
+    background: #bbf04a;
+    color: #17231a;
+}
+
+.ball.wicket {
+    background: #b52e37;
+    color: #ffffff;
+}
+
+.panel {
+    margin-top: 22px;
+    padding: 24px;
+    background: #101a23;
+    border: 1px solid #263745;
+    border-radius: 18px;
+}
+
+.panel-heading h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.panel-heading span {
+    color: #bbf04a;
+    font-size: 12px;
+}
+
+.feed {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.feed li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #263745;
+}
+
+.delivery {
+    display: grid;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.delivery strong {
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.sequence {
+    font-size: 12px;
+    color: #a5b8c8;
+}
+
+.error {
+    padding: 12px;
+    margin-bottom: 16px;
+    background: #51252b;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .header {
+        height: 64px;
+        padding: 0 16px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .container {
+        padding: 20px 14px;
+    }
+
+    .scoreboard,
+    .panel {
+        padding: 19px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .score-stats strong {
+        font-size: 18px;
+    }
+}
