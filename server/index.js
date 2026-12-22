@@ -1,10 +1,26 @@
+const chat = require("./chat");
 const http = require("http");
-const { setupWebSocket } = require("./websocket");
 const express = require("express");
 const cors = require("cors");
 const auth = require("./auth");
 const matches = require("./matches");
-const { simulateBall } = require("./simulator");
+const ask = require("./ask");
+const { writeCommentary } = require("./commentary");
+
+const {
+    router: predictions,
+    getLeaderboard
+} = require("./predictions");
+
+const {
+    setupWebSocket,
+    broadcast
+} = require("./websocket");
+
+const {
+    simulateBall,
+    events
+} = require("./simulator");
 
 const app = express();
 
@@ -17,6 +33,9 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", auth.router);
 app.use("/api/matches", matches);
+app.use("/api/matches", predictions);
+app.use("/api/matches", chat);
+app.use("/api/matches", ask);
 
 const PORT = process.env.PORT || 5000;
 
@@ -46,6 +65,31 @@ async function tick() {
 const server = http.createServer(app);
 
 setupWebSocket(server);
+events.on("ball", ball => {
+    writeCommentary(ball).catch(error => {
+        console.error("Commentary error:", error.message);
+    });
+});
+
+events.on("ball", ball => {
+    if (
+        ball.innings_ended ||
+        (ball.is_legal && ball.legal_balls_after % 6 === 0)
+    ) {
+        getLeaderboard(ball.match_id)
+            .then(leaderboard => {
+                broadcast(ball.match_id, {
+                    type: "leaderboard",
+                    leaderboard
+                });
+            })
+            .catch(error => {
+                console.error(
+                    "Leaderboard error:", error.message
+                );
+            });
+    }
+});
 
 server.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);

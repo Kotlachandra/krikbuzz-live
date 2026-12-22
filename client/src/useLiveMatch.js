@@ -5,6 +5,7 @@ export default function useLiveMatch() {
     const [balls, setBalls] = useState([]);
     const [status, setStatus] = useState("Connecting");
     const [error, setError] = useState("");
+    const [leaderboard, setLeaderboard] = useState(null);
 
     useEffect(() => {
         let socket;
@@ -13,6 +14,7 @@ export default function useLiveMatch() {
         let initialized = false;
         let lastSeq = 0;
         let attempts = 0;
+        let leaderboardVersion = 0;
 
         const controller = new AbortController();
 
@@ -22,10 +24,25 @@ export default function useLiveMatch() {
             });
 
             if (!response.ok) {
-                throw new Error("Unable to load match data");
+                throw new Error("Unable to load data");
             }
 
             return response.json();
+        }
+
+        function refreshLeaderboard() {
+            const version = ++leaderboardVersion;
+
+            getJSON("/api/matches/demo/leaderboard")
+                .then(data => {
+                    if (
+                        !stopped &&
+                        version === leaderboardVersion
+                    ) {
+                        setLeaderboard(data.leaderboard);
+                    }
+                })
+                .catch(console.error);
         }
 
         function applyBall(ball) {
@@ -94,18 +111,49 @@ export default function useLiveMatch() {
 
                 try {
                     const message = JSON.parse(event.data);
+                    if (message.type === "chat") {
+    window.dispatchEvent(
+        new CustomEvent("krikbuzz:chat", {
+            detail: message.message
+        })
+    );
 
+    return;
+}
+if (message.type === "commentary") {
+    setBalls(current =>
+        current.map(ball =>
+            Number(ball.seq) === Number(message.seq)
+                ? {
+                    ...ball,
+                    commentary: message.commentary,
+                    commentary_source: message.source
+                }
+                : ball
+        )
+    );
+
+    return;
+}
                     if (message.type === "ball") {
                         if (!applyBall(message)) {
                             current.close();
                         }
                     }
 
+                    if (message.type === "leaderboard") {
+                        leaderboardVersion++;
+                        setLeaderboard(message.leaderboard);
+                    }
+
                     if (message.type === "ready") {
                         setStatus("Live");
                         setError("");
                         attempts = 0;
+
+                        refreshLeaderboard();
                     }
+
                 } catch {
                     current.close();
                 }
@@ -154,6 +202,8 @@ export default function useLiveMatch() {
                 }
 
                 initialized = true;
+
+                refreshLeaderboard();
                 connect();
 
             } catch {
@@ -174,5 +224,11 @@ export default function useLiveMatch() {
         };
     }, []);
 
-    return { match, balls, status, error };
+    return {
+        match,
+        balls,
+        status,
+        error,
+        leaderboard
+    };
 }

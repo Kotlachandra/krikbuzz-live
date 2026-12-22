@@ -1,3 +1,4 @@
+const { scoreOver } = require("./prediction-scoring");
 const pool = require("./db");
 const { EventEmitter } = require("events");
 
@@ -154,6 +155,25 @@ async function generateBall(matchId) {
                 finished
             ]
         );
+        if (finished || (isLegal && legalBalls % 6 === 0)) {
+    await scoreOver(
+        db,
+        matchId,
+        match.current_innings,
+        over
+    );
+}
+
+if (finished) {
+    await db.query(
+        `UPDATE predictions SET voided = TRUE
+         WHERE match_id = $1
+         AND innings = $2
+         AND over_number > $3
+         AND points IS NULL`,
+        [matchId, match.current_innings, over]
+    );
+}
 
         let currentInnings = match.current_innings;
 

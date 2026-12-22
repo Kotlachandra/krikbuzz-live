@@ -1,4 +1,8 @@
+import AskMatch from "./AskMatch";
+import FanChat from "./FanChat";
 import useLiveMatch from "./useLiveMatch";
+import FanPanel from "./FanPanel";
+import useAuth from "./useAuth";
 
 function ballLabel(ball) {
     if (ball.is_wicket) return "W";
@@ -31,7 +35,8 @@ function commentary(ball) {
 }
 
 export default function App() {
-    const { match, balls, status, error } = useLiveMatch();
+    const { match, balls, status, error, leaderboard } = useLiveMatch();
+    const auth = useAuth();
 
     const recent = balls
         .filter(ball => ball.innings === match?.innings)
@@ -140,10 +145,20 @@ export default function App() {
                                 </div>
                             </div>
                         </section>
+                        <FanPanel
+    auth={auth}
+    match={match}
+    balls={balls}
+    status={status}
+    leaderboard={leaderboard}
+/>
+<FanChat auth={auth} status={status} />
 
-                        <section className="panel">
-                            <div className="panel-heading">
-                                <h2>Ball-by-ball feed</h2>
+<AskMatch />
+
+<section className="panel">
+    <div className="panel-heading">
+        <h2>Ball-by-ball feed</h2>
                                 <span>{status}</span>
                             </div>
 
@@ -160,7 +175,10 @@ export default function App() {
 
                                         <div className="delivery">
                                             <strong>
-                                                {commentary(ball)}
+                                                {ball.commentary_source === "ai" && (
+    <span className="ai-commentary-label">AI · </span>
+)}
+{commentary(ball)}
                                             </strong>
 
                                             <small>
