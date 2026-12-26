@@ -61,7 +61,12 @@ async function tick() {
         running = false;
     }
 }
+const clientBuild = require("node:path").join(
+  __dirname,
+  "../client/dist"
+);
 
+app.use(express.static(clientBuild));
 const server = http.createServer(app);
 
 setupWebSocket(server);
