@@ -1,0 +1,138 @@
+# Krikbuzz Live
+
+An AI-powered, real-time cricket match centre built for
+India AI Open Round 2.
+
+## Live Demo
+
+- Frontend: https://krikbuzz-live-sage-five.vercel.app
+- Backend: https://krikbuzz-live-mkjt.onrender.com
+
+## Features
+
+- Simulated T20 cricket matches
+- Real-time scoreboard using WebSockets
+- Ball-by-ball commentary
+- Automatic reconnection and missed-ball replay
+- JWT authentication with fan and admin roles
+- Next-over predictions and live leaderboard
+- AI-moderated fan chat
+- Match-data-grounded AI question answering
+- Persistent PostgreSQL match data
+
+## Technology Stack
+
+- Frontend: React, Vite, CSS
+- Backend: Node.js, Express
+- Real-time communication: WebSocket
+- Database: Neon PostgreSQL
+- Authentication: JWT and bcrypt
+- AI: Groq API
+- Deployment: Vercel and Render
+
+## Local Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Kotlachandra/krikbuzz-live.git
+cd krikbuzz-live
+```
+
+Install dependencies:
+
+```bash
+npm ci --prefix server
+npm ci --prefix client
+```
+
+Create server/.env using server/.env.example as a template.
+Provide your own database URL, JWT secret and Groq API key.
+
+For a new database:
+
+```bash
+cd server
+node init-db.js
+```
+
+Start the backend from the server directory:
+
+```bash
+node index.js
+```
+
+In another terminal, from the project root:
+
+```bash
+cd client
+npm run dev
+```
+
+Open http://localhost:5173
+
+## Testing
+
+Run these commands from the server directory while the
+local backend is running:
+
+```bash
+node tests/ws-load.js
+node tests/ws-reconnect.js
+node tests/auth-roles.js
+```
+
+### Recorded Local Test Results
+
+| Metric | Result |
+|---|---|
+| Concurrent WebSocket clients | 50 |
+| Deliveries tested | 10 |
+| Expected messages | 500 |
+| Received messages | 500 |
+| Missing messages | 0 |
+| Sequence errors | 0 |
+| Maximum fan-out spread | 8 ms |
+| Maximum publication timestamp age | 9 ms |
+| Reconnection replay test | PASS |
+| Role authorization test | PASS |
+| Frontend production build | PASS |
+
+These measurements were obtained locally and are not
+guarantees of production network latency.
+
+## Demonstration Accounts
+
+Reviewers can create a fan account directly on the live
+website and test predictions and chat.
+
+For local admin testing, register a user and run:
+
+```bash
+node scripts/promote-admin.js YOUR_EMAIL
+```
+
+Administrator credentials are not published.
+
+## Current Limitations
+
+- Free backend hosting may sleep during inactivity.
+- Continuous availability depends on hosting quotas.
+- AI commentary uses demo-mode limits with deterministic
+  fallback commentary to manage API consumption.
+- The backend currently uses a single-instance architecture.
+- Cricket match data is simulated.
+
+## AI Usage Disclosure
+
+ChatGPT assisted with implementation, debugging, testing,
+documentation and deployment guidance.
+
+The application uses Groq for AI-assisted commentary,
+chat moderation and match-related question answering.
+
+## Developer
+
+Kotla Chandrasekhar
+B.Tech Computer Science and Engineering
+Lovely Professional University
