@@ -91,15 +91,15 @@ export default function useLiveMatch() {
         function connect() {
             if (stopped) return;
 
-            const protocol =
-                window.location.protocol === "https:"
-                    ? "wss:"
-                    : "ws:";
+            const backend = new URL(
+    import.meta.env.VITE_BACKEND_URL || window.location.origin
+);
 
-            const current = new WebSocket(
-                `${protocol}//${window.location.host}/ws?matchId=demo&since=${lastSeq}`
-            );
+const protocol = backend.protocol === "https:" ? "wss:" : "ws:";
 
+const current = new WebSocket(
+    `${protocol}//${backend.host}/ws?matchId=demo&since=${lastSeq}`
+);
             socket = current;
 
             current.onopen = () => {
