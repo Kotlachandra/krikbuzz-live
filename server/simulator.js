@@ -217,6 +217,7 @@ let queue = Promise.resolve();
 function simulateBall(matchId = "demo") {
     const task = queue.then(async () => {
         const ball = await generateBall(matchId);
+        ball.publishedAt = Date.now();
         events.emit("ball", ball);
         return ball;
     });
