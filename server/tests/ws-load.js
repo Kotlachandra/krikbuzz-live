@@ -5,12 +5,49 @@ const BALLS = 10;
 
 const BASE_URL =
     process.env.TEST_BASE_URL || "http://localhost:5000";
+async function calibrateClock() {
+    let lower = -Infinity;
+    let upper = Infinity;
 
+    for (let i = 0; i < 8; i++) {
+        const sent = Date.now();
+
+        const response = await fetch(
+            new URL("/api/time", BASE_URL),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Clock calibration failed");
+        }
+
+        const data = await response.json();
+        const received = Date.now();
+        const serverTime = data.serverTimeMs;
+
+        if (!Number.isFinite(serverTime)) {
+            throw new Error("Invalid server timestamp");
+        }
+
+        lower = Math.max(lower, serverTime - received - 2);
+        upper = Math.min(upper, serverTime - sent + 2);
+    }
+
+    if (lower > upper) {
+        throw new Error("Inconsistent clock calibration");
+    }
+
+    console.log(`Clock offset bounds: ${lower} to ${upper} ms`);
+    console.log(`Clock uncertainty: ${upper - lower} ms`);
+
+    return upper;
+}
 async function runTest() {
+    const clockOffsetUpperMs = await calibrateClock();
+
     const response = await fetch(
         new URL("/api/matches", BASE_URL)
     );
-
     if (!response.ok) {
         throw new Error("Match API unavailable");
     }
@@ -149,8 +186,7 @@ async function runTest() {
 
                     deliveries.get(seq).set(id, {
                         arrival,
-                        age: arrival -
-                            Number(message.publishedAt)
+                        age: arrival - Number(message.publishedAt) + clockOffsetUpperMs
                     });
 
                     if (deliveries.get(seq).size === CLIENTS) {
@@ -237,7 +273,7 @@ async function runTest() {
 
 runTest().catch(error => {
     console.error("RESULT: FAIL");
-    console.error(error.message);
+    console.error(error);
 
     process.exitCode = 1;
 });

@@ -155,3 +155,37 @@ It has no administrator permissions.
 | Dec 22, 2026 | ChatGPT | Predictions, chat, authentication and AI integration |
 | Dec 26, 2026 | ChatGPT | Testing, debugging, deployment and documentation |
 | Runtime | Groq | Commentary selection, moderation and question answering |
+
+## Production Test Results - December 26, 2026
+
+Primary live application:
+https://krikbuzz-live-mkjt.onrender.com
+
+Alternative frontend:
+https://krikbuzz-live-sage-five.vercel.app
+
+WebSocket:
+wss://krikbuzz-live-mkjt.onrender.com/ws?matchId=demo&since=0
+
+| Metric | Result |
+|---|---|
+| Concurrent clients | 50 |
+| Tested deliveries | 10 |
+| Expected messages | 500 |
+| Received messages | 500 |
+| Missing messages | 0 |
+| Sequence errors | 0 |
+| Maximum fan-out spread | 49 ms |
+| Maximum calibrated timestamp age | 318 ms |
+| Replayed missed deliveries | 5/5 |
+| Reconnection test | PASS |
+| Hosted load test | PASS |
+
+Initial timestamp checks failed because of clock
+differences between the client and server.
+Independent clock calibration using /api/time
+corrected the measurement with a conservative
+upper bound on publication-to-client latency.
+
+These results describe the observed test run,
+not a guarantee for every network or hosting condition.
