@@ -136,3 +136,22 @@ chat moderation and match-related question answering.
 Kotla Chandrasekhar
 B.Tech Computer Science and Engineering
 Lovely Professional University
+## Public Demo Login
+
+Email: krikbuzz.demo@example.com
+
+Password: DemoFan2026!
+
+Role: Fan
+
+This account is intentionally shared for demonstration.
+It has no administrator permissions.
+
+## AI Usage Log
+
+| Date | AI Tool | Usage |
+|---|---|---|
+| Dec 21, 2026 | ChatGPT | Project architecture, simulator and initial implementation |
+| Dec 22, 2026 | ChatGPT | Predictions, chat, authentication and AI integration |
+| Dec 26, 2026 | ChatGPT | Testing, debugging, deployment and documentation |
+| Runtime | Groq | Commentary selection, moderation and question answering |
